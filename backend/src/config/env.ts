@@ -9,8 +9,12 @@ const envSchema = z.object({
     .regex(/^mongodb(\+srv)?:\/\/.+/, "must start with mongodb+srv:// or mongodb://"),
   SESSION_SECRET: z.string("is required").min(32, "must be at least 32 characters"),
   AI_MODEL: z.string().min(1, "must not be empty").default("claude-opus-5-5"),
-  // Becomes required in Phase 3, when the AI service is added.
-  ANTHROPIC_API_KEY: z.string().optional(),
+  // Optional: without it, complaints are still saved but not analyzed.
+  ANTHROPIC_API_KEY: z.string().trim().optional(),
+  ADMIN_USERNAME: z.string().min(1, "must not be empty").default("admin"),
+  ADMIN_PASSWORD_HASH: z
+    .string("is missing: run npm run hash-password and paste the result")
+    .regex(/^scrypt:[0-9a-f]{32}:[0-9a-f]{128}$/, "is not set: run npm run hash-password and paste the result"),
 });
 
 const result = envSchema.safeParse(process.env);

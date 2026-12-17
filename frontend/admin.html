@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard | CivicFix</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">CivicFix</a>
+      <nav aria-label="Main">
+        <a href="submit.html">Report a problem</a>
+        <a href="track.html">Track a complaint</a>
+        <a href="admin.html" aria-current="page">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="title-row">
+      <h1>Complaints dashboard</h1>
+      <button class="button secondary" id="logout" type="button">Log out</button>
+    </div>
+    <p id="page-error" class="message error" role="alert" hidden></p>
+    <section aria-labelledby="status-heading">
+      <h2 id="status-heading">By status</h2>
+      <dl id="status-stats" class="stats"></dl>
+    </section>
+    <section aria-labelledby="priority-heading">
+      <h2 id="priority-heading">By priority</h2>
+      <dl id="priority-stats" class="stats"></dl>
+    </section>
+    <section aria-labelledby="list-heading">
+      <h2 id="list-heading">Complaints</h2>
+      <form id="filters" class="filters card">
+        <div class="field grow"><label for="search">Search</label>
+          <input id="search" name="search" type="search" maxlength="100" placeholder="Title, description, location or code"></div>
+        <div class="field"><label for="status">Status</label>
+        <select id="status" name="status"><option value="">All</option>
+          <option value="submitted">Submitted</option>
+          <option value="in_review">In review</option>
+          <option value="in_progress">In progress</option>
+          <option value="resolved">Resolved</option>
+          <option value="rejected">Rejected</option>
+        </select></div>
+        <div class="field"><label for="category">Category</label>
+        <select id="category" name="category"><option value="">All</option>
+          <option value="garbage">Garbage or waste</option>
+          <option value="road_damage">Road damage</option>
+          <option value="streetlight">Streetlight</option>
+          <option value="water_leakage">Water leakage</option>
+          <option value="drainage">Drainage or sewerage</option>
+          <option value="other">Other</option>
+        </select></div>
+        <div class="field"><label for="priority">Priority</label>
+        <select id="priority" name="priority"><option value="">All</option>
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select></div>
+        <label class="check"><input type="checkbox" name="duplicates" value="true"> Possible duplicates only</label>
+        <button class="button" type="submit">Apply</button>
+        <button class="button secondary" type="reset">Clear</button>
+      </form>
+      <p id="list-status" role="status" class="muted">Loading complaints…</p>
+      <div class="table-scroll" id="table-area" hidden>
+        <table>
+          <thead><tr><th scope="col">Complaint</th><th scope="col">Category</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Submitted</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <nav id="pager" class="actions" aria-label="Pages" hidden>
+        <button class="button secondary" id="previous" type="button">Previous</button>
+        <span id="page-label"></span>
+        <button class="button secondary" id="next" type="button">Next</button>
+      </nav>
+    </section>
+    <dialog id="details" aria-labelledby="details-title"></dialog>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">CivicFix is a hackathon prototype. It is not connected to any government department and is not an emergency service.</div>
+  </footer>
+</body>
+</html>

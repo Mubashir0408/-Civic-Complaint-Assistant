@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin login | CivicFix</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/admin-login.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">CivicFix</a>
+      <nav aria-label="Main">
+        <a href="submit.html">Report a problem</a>
+        <a href="track.html">Track a complaint</a>
+        <a href="admin.html" aria-current="page">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap narrow">
+    <h1>Admin login</h1>
+    <form id="login-form" class="card" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" required autocomplete="username" aria-describedby="username-error">
+        <p class="field-error" id="username-error"></p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password" aria-describedby="password-error">
+        <p class="field-error" id="password-error"></p>
+      </div>
+      <p id="form-error" class="message error" role="alert" hidden></p>
+      <button class="button" type="submit">Log in</button>
+    </form>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">CivicFix is a hackathon prototype. It is not connected to any government department and is not an emergency service.</div>
+  </footer>
+</body>
+</html>

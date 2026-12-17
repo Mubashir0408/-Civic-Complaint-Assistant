@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a problem | CivicFix</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/submit.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">CivicFix</a>
+      <nav aria-label="Main">
+        <a href="submit.html" aria-current="page">Report a problem</a>
+        <a href="track.html">Track a complaint</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap narrow">
+    <h1>Report a problem</h1>
+    <p class="notice"><strong>In immediate danger?</strong> Call your local emergency number. CivicFix is not an emergency service.</p>
+    <form id="complaint-form" class="card" novalidate>
+      <div class="field">
+        <label for="title">Title</label>
+        <input id="title" name="title" required minlength="5" maxlength="120" autocomplete="off" aria-describedby="title-error">
+        <p class="field-error" id="title-error"></p>
+      </div>
+      <div class="field">
+        <label for="description">What is the problem?</label>
+        <p class="hint" id="description-hint">Say how long it has been happening and whether anyone is at risk. Leave out names and phone numbers.</p>
+        <textarea id="description" name="description" rows="6" required minlength="20" maxlength="2000" aria-describedby="description-hint description-error"></textarea>
+        <p class="field-error" id="description-error"></p>
+      </div>
+      <div class="field">
+        <label for="location">Location or address</label>
+        <p class="hint" id="location-hint">For example: Street 12, Block B, near the main market</p>
+        <input id="location" name="location" required minlength="5" maxlength="200" aria-describedby="location-hint location-error">
+        <p class="field-error" id="location-error"></p>
+      </div>
+      <div class="field">
+        <label for="category">Category <span class="muted">(optional)</span></label>
+        <select id="category" name="category" aria-describedby="category-error">
+          <option value="">Not sure, suggest one for me</option>
+          <option value="garbage">Garbage or waste</option>
+          <option value="road_damage">Road damage</option>
+          <option value="streetlight">Streetlight</option>
+          <option value="water_leakage">Water leakage</option>
+          <option value="drainage">Drainage or sewerage</option>
+          <option value="other">Other</option>
+        </select>
+        <p class="field-error" id="category-error"></p>
+      </div>
+      <p class="hint">Your complaint is sent to an AI service (Anthropic's Claude) to suggest a category, priority and summary. An administrator reviews it.</p>
+      <p id="form-error" class="message error" role="alert" hidden></p>
+      <button class="button" type="submit">Submit complaint</button>
+    </form>
+    <section id="success" class="card" tabindex="-1" hidden>
+      <h2>Your complaint has been saved</h2>
+      <p>Your tracking code is:</p>
+      <p class="tracking-code" id="tracking-code"></p>
+      <p>Write it down. It is the only way to check on your complaint.</p>
+      <p class="actions">
+        <a class="button" id="track-link" href="track.html">Track this complaint</a>
+        <button class="button secondary" id="another" type="button">Report another problem</button>
+      </p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">CivicFix is a hackathon prototype. It is not connected to any government department and is not an emergency service.</div>
+  </footer>
+</body>
+</html>

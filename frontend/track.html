@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track a complaint | CivicFix</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/track.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">CivicFix</a>
+      <nav aria-label="Main">
+        <a href="submit.html">Report a problem</a>
+        <a href="track.html" aria-current="page">Track a complaint</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap narrow">
+    <h1>Track a complaint</h1>
+    <form id="track-form" class="card" novalidate>
+      <div class="field">
+        <label for="code">Tracking code</label>
+        <p class="hint" id="code-hint">It looks like CF-AB23CD45</p>
+        <input id="code" name="code" class="code-input" required maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-hint code-error">
+        <p class="field-error" id="code-error"></p>
+      </div>
+      <p id="form-error" class="message error" role="alert" hidden></p>
+      <button class="button" type="submit">Check status</button>
+    </form>
+    <section id="result" class="card" aria-live="polite" hidden></section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">CivicFix is a hackathon prototype. It is not connected to any government department and is not an emergency service.</div>
+  </footer>
+</body>
+</html>

@@ -3,16 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CivicFix</title>
+  <title>CivicFix: report local problems</title>
   <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/home.js"></script>
 </head>
 <body>
-  <main>
-    <h1>CivicFix</h1>
-    <p>Report local problems such as broken streetlights, damaged roads and water leaks.</p>
-    <p>Complaint submission is coming in the next phase.</p>
-    <p id="status" role="status">Checking the server…</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">CivicFix</a>
+      <nav aria-label="Main">
+        <a href="submit.html">Report a problem</a>
+        <a href="track.html">Track a complaint</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <h1>Report a local problem and follow what happens next</h1>
+      <p class="lead">Tell us about uncollected garbage, damaged roads, broken streetlights, water leaks or blocked drains.</p>
+      <p class="actions">
+        <a class="button" href="submit.html">Report a problem</a>
+        <a class="button secondary" href="track.html">Track a complaint</a>
+      </p>
+    </section>
+    <section aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <ol class="steps">
+        <li><strong>You describe the problem</strong> and where it is. No account is needed.</li>
+        <li><strong>You get a tracking code</strong> to check progress at any time.</li>
+        <li><strong>AI drafts a summary</strong> and suggests a category and priority.</li>
+        <li><strong>An administrator decides.</strong> AI never resolves or rejects a complaint.</li>
+      </ol>
+    </section>
+    <p id="status" class="muted" role="status">Checking the server…</p>
   </main>
-  <script type="module" src="js/home.js"></script>
+  <footer class="site-footer">
+    <div class="wrap">CivicFix is a hackathon prototype. It is not connected to any government department and is not an emergency service.</div>
+  </footer>
 </body>
 </html>
